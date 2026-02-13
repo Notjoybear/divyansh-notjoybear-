@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine's Day Question 💕</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            background: white;
+            padding: 60px 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 500px;
+            animation: popIn 0.6s ease-out;
+        }
+
+        @keyframes popIn {
+            0% {
+                transform: scale(0.5);
+                opacity: 0;
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .hearts {
+            font-size: 50px;
+            margin-bottom: 20px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        h1 {
+            color: #764ba2;
+            margin-bottom: 30px;
+            font-size: 32px;
+            line-height: 1.4;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            position: relative;
+        }
+
+        button {
+            padding: 15px 40px;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .yes-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            min-width: 120px;
+        }
+
+        .yes-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .yes-btn:active {
+            transform: scale(0.95);
+        }
+
+        .no-btn {
+            background: #f0f0f0;
+            color: #666;
+            min-width: 120px;
+            position: relative;
+        }
+
+        .no-btn:hover {
+            background: #e0e0e0;
+            transform: translate(50px, -50px);
+        }
+
+        .success-message {
+            display: none;
+            animation: scaleIn 0.5s ease-out;
+        }
+
+        @keyframes scaleIn {
+            0% {
+                transform: scale(0);
+                opacity: 0;
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .success-message h2 {
+            color: #764ba2;
+            font-size: 40px;
+            margin: 20px 0;
+        }
+
+        .success-message p {
+            color: #666;
+            font-size: 18px;
+            margin-top: 20px;
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #764ba2;
+            pointer-events: none;
+        }
+
+        @keyframes confettiFall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="hearts">💕💕💕</div>
+        <h1>Will you be my Valentine, Minakshi? 💗</h1>
+        <div class="buttons">
+            <button class="yes-btn" onclick="handleYes()">Yes 🎉</button>
+            <button class="no-btn" onclick="handleNo()">No</button>
+        </div>
+        <div class="success-message" id="successMessage">
+            <h2>🎊 YES! 🎊</h2>
+            <p>You just made my day amazing! 💖</p>
+            <p>Can't wait to spend Valentine's Day with you! 💝</p>
+            <p style="margin-top: 30px; font-size: 16px; color: #764ba2; font-weight: bold;">I'm so grateful to have you in my life, Minakshi.</p>
+            <p style="font-size: 16px; color: #764ba2; font-weight: bold;">I love you 💕</p>
+        </div>
+    </div>
+
+    <script>
+        function handleYes() {
+            const buttons = document.querySelector('.buttons');
+            const message = document.getElementById('successMessage');
+            
+            buttons.style.display = 'none';
+            message.style.display = 'block';
+            
+            createConfetti();
+        }
+
+        function handleNo() {
+            const noBtn = document.querySelector('.no-btn');
+            
+            // Random position for the button to dodge to
+            const randomX = (Math.random() - 0.5) * 300;
+            const randomY = (Math.random() - 0.5) * 300;
+            
+            noBtn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+        }
+
+        function createConfetti() {
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.top = '-10px';
+                confetti.style.background = ['#764ba2', '#667eea', '#FF1493', '#FFB6C1'][Math.floor(Math.random() * 4)];
+                confetti.style.animation = `confettiFall ${2 + Math.random() * 1}s linear`;
+                
+                document.body.appendChild(confetti);
+                
+                setTimeout(() => confetti.remove(), 3000);
+            }
+        }
+
+        // Prevent button from staying stuck
+        document.querySelector('.no-btn').addEventListener('click', (e) => {
+            e.preventDefault();
+        }, true);
+    </script>
+</body>
+</html>
